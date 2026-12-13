@@ -3,19 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090d">
+  <meta name="theme-color" content="#050713">
   <link rel="icon" href="data:,">
   <title>Thunder Games</title>
   <style>
     :root {
       color-scheme: dark;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      background: #08090d;
-      color: #f5f8ff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #050713;
+      color: #f7f8ff;
     }
 
     * { box-sizing: border-box; }
@@ -26,153 +22,330 @@
       margin: 0;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse at 50% 25%, rgb(70 74 105 / 34%), transparent 48%),
-        radial-gradient(ellipse at 50% 85%, rgb(0 95 190 / 12%), transparent 42%),
-        #08090d;
+        radial-gradient(ellipse at 18% 28%, rgb(63 75 155 / 18%), transparent 24%),
+        radial-gradient(ellipse at 82% 18%, rgb(90 43 126 / 12%), transparent 28%),
+        linear-gradient(180deg, #080b1d 0%, #050713 58%, #03040a 100%);
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 8% 16%, #fff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 24% 42%, rgb(210 224 255 / 90%) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 43% 12%, #fff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 67% 31%, rgb(224 220 255 / 90%) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 79% 9%, #fff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 91% 38%, rgb(215 224 255 / 80%) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 17% 68%, rgb(216 224 255 / 70%) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 61% 77%, #fff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 88% 84%, rgb(230 218 255 / 70%) 0 1px, transparent 1.5px);
+      background-size: 240px 220px, 310px 280px, 270px 240px, 350px 300px, 260px 290px, 330px 260px, 390px 340px, 280px 310px, 360px 330px;
+      opacity: .7;
+      content: "";
+    }
+
+    body::after {
+      position: fixed;
+      z-index: -1;
+      right: -18vw;
+      bottom: -34vh;
+      width: 70vw;
+      height: 70vh;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgb(44 61 133 / 15%), transparent 65%);
+      filter: blur(20px);
+      content: "";
     }
 
     main {
-      width: min(100% - 40px, 960px);
+      width: min(1120px, calc(100% - 48px));
       margin: 0 auto;
-      padding: clamp(52px, 10vh, 104px) 0 64px;
-      text-align: center;
+      padding: 22px 0 52px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #aeb8dd;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border: 1px solid #8ab1ff;
+      border-radius: 50%;
+      box-shadow: 0 0 14px #547eff;
+    }
+
+    .status {
+      color: #6f7899;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
     .hero {
       position: relative;
-      isolation: isolate;
-      margin-bottom: 48px;
+      display: grid;
+      min-height: 430px;
+      place-items: center;
+      overflow: hidden;
     }
 
-    .lightning {
+    .nebula {
       position: absolute;
       z-index: -1;
-      top: 50%;
+      top: 4%;
       left: 50%;
-      width: min(1120px, 125vw);
-      height: 245px;
-      transform: translate(-50%, -49%);
-      overflow: visible;
-      filter: drop-shadow(0 0 8px #52cfff) drop-shadow(0 0 24px #1769ff);
-      opacity: .8;
-      pointer-events: none;
+      width: 620px;
+      height: 390px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 50% 48%, transparent 0 10%, rgb(9 10 18 / 95%) 11% 16%, transparent 17% 19%),
+        radial-gradient(ellipse at 50% 54%, rgb(238 164 123 / 18%) 0 3%, rgb(126 148 189 / 24%) 8%, rgb(80 79 142 / 22%) 15%, transparent 31%),
+        radial-gradient(ellipse at 46% 40%, rgb(195 197 224 / 24%) 0 5%, rgb(94 104 164 / 17%) 13%, transparent 28%),
+        radial-gradient(ellipse at 64% 46%, rgb(183 177 210 / 18%) 0 7%, transparent 27%);
+      filter: blur(.2px) saturate(.9);
+      opacity: .95;
     }
 
-    .eyebrow,
-    .subheading {
+    .black-hole {
+      position: absolute;
+      z-index: 2;
+      top: 46%;
+      left: 50%;
+      width: 196px;
+      height: 196px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #02030a;
+      box-shadow:
+        0 0 0 3px rgb(6 8 16 / 90%),
+        0 0 24px 8px rgb(238 183 127 / 48%),
+        0 0 52px 18px rgb(102 129 188 / 30%),
+        0 0 90px 30px rgb(36 49 103 / 28%);
+    }
+
+    .black-hole::before,
+    .black-hole::after {
+      position: absolute;
+      inset: -25px;
+      border: 11px solid rgb(196 199 222 / 18%);
+      border-right-color: rgb(238 194 150 / 38%);
+      border-bottom-color: rgb(86 111 171 / 28%);
+      border-radius: 50%;
+      transform: rotate(-17deg) scaleY(.48);
+      filter: blur(2px);
+      content: "";
+    }
+
+    .black-hole::after {
+      inset: -42px;
+      border-width: 5px;
+      border-left-color: rgb(165 164 203 / 16%);
+      border-top-color: rgb(228 189 150 / 22%);
+      opacity: .8;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+      margin-top: 300px;
+      text-align: center;
+    }
+
+    h1 {
       margin: 0;
-      color: #f4f6ff;
-      font-size: 12px;
+      font-size: clamp(3.6rem, 9vw, 7.2rem);
+      font-weight: 950;
+      letter-spacing: -.075em;
+      line-height: .82;
+      text-transform: uppercase;
+      text-shadow: 0 12px 38px rgb(0 0 0 / 90%);
+    }
+
+    .hero-copy p {
+      margin: 18px 0 0;
+      color: #98a3c4;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: .38em;
       text-transform: uppercase;
     }
 
-    .eyebrow { margin-bottom: 20px; }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(3.2rem, 14vw, 11rem);
-      font-style: italic;
-      font-weight: 1000;
-      letter-spacing: -.075em;
-      line-height: .95;
-      text-transform: uppercase;
-      transform: scaleX(1.12);
-      background: linear-gradient(180deg, #f8ffff 1%, #4af6ff 20%, #0879ff 43%, #d7ffff 53%, #123d93 67%, #f7ffff 82%, #27aaff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-stroke: 1.5px #d8ffff;
-      filter: drop-shadow(0 3px 0 #111b35) drop-shadow(0 7px 0 #82942a) drop-shadow(0 12px 12px rgb(0 0 0 / 85%)) drop-shadow(0 0 25px rgb(0 147 255 / 65%));
-    }
-
-    .subheading {
-      margin-top: 21px;
-      color: #d7dced;
-      font-size: 11px;
-      letter-spacing: .3em;
-    }
-
     .games {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      text-align: left;
+      gap: 16px;
+      margin-top: 12px;
     }
 
-    section {
+    .game-card {
       position: relative;
-      padding: 26px;
+      min-height: 218px;
       overflow: hidden;
-      border: 1px solid rgb(128 197 255 / 38%);
-      border-radius: 14px;
-      background: linear-gradient(145deg, rgb(29 39 61 / 92%), rgb(12 15 24 / 96%) 70%);
-      box-shadow: inset 0 1px rgb(255 255 255 / 8%), 0 12px 38px rgb(0 0 0 / 32%);
+      border: 1px solid rgb(146 159 204 / 17%);
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgb(23 29 55 / 88%), rgb(8 10 22 / 94%)),
+        #090b18;
+      box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 20px 50px rgb(0 0 0 / 24%);
+      transition: transform 180ms ease, border-color 180ms ease;
     }
 
-    section::before {
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: rgb(159 180 240 / 38%);
+    }
+
+    .game-art {
       position: absolute;
-      top: 0;
-      left: 26px;
-      width: 72px;
-      height: 2px;
-      background: #61eaff;
-      box-shadow: 0 0 14px #168cff;
+      inset: 0 0 74px;
+      overflow: hidden;
+    }
+
+    .zombie-art {
+      background:
+        radial-gradient(circle at 72% 45%, rgb(173 22 38 / 85%) 0 2px, transparent 3px),
+        radial-gradient(circle at 68% 48%, rgb(95 8 24 / 70%) 0 24px, transparent 25px),
+        linear-gradient(125deg, transparent 0 58%, rgb(96 16 33 / 40%) 59% 62%, transparent 63%),
+        radial-gradient(ellipse at 67% 52%, #5c1022 0 12%, #1b1020 13% 26%, transparent 27%),
+        linear-gradient(145deg, #11162c 0%, #22102d 48%, #080912 100%);
+    }
+
+    .zombie-art::before {
+      position: absolute;
+      right: 14%;
+      bottom: -28%;
+      width: 180px;
+      height: 180px;
+      border-radius: 48% 52% 44% 56%;
+      background:
+        radial-gradient(circle at 50% 37%, #080914 0 13%, transparent 14%),
+        radial-gradient(ellipse at 35% 30%, #b9bdcb 0 3%, transparent 4%),
+        radial-gradient(ellipse at 65% 30%, #b9bdcb 0 3%, transparent 4%);
+      filter: drop-shadow(-24px 12px 24px rgb(0 0 0 / 70%));
       content: "";
+      opacity: .75;
+    }
+
+    .monster-art {
+      background:
+        radial-gradient(circle at 78% 37%, #dcae64 0 2px, transparent 3px),
+        radial-gradient(ellipse at 72% 58%, rgb(55 95 72 / 85%) 0 8%, rgb(24 46 43 / 88%) 23%, transparent 24%),
+        radial-gradient(ellipse at 35% 110%, #172d29 0 24%, transparent 25%),
+        linear-gradient(145deg, #10172a 0%, #1b2832 52%, #080b14 100%);
+    }
+
+    .monster-art::before {
+      position: absolute;
+      right: 12%;
+      bottom: -24%;
+      width: 150px;
+      height: 150px;
+      border: 18px solid rgb(31 62 54 / 95%);
+      border-radius: 50% 50% 38% 38%;
+      box-shadow: 0 -18px 0 -8px rgb(89 118 74 / 70%);
+      content: "";
+      opacity: .88;
+    }
+
+    .game-info {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      padding: 0 18px 0 22px;
+      background: rgb(5 7 16 / 78%);
+      backdrop-filter: blur(12px);
     }
 
     h2 {
-      margin: 0 0 18px;
-      color: #f5f8ff;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: .04em;
+      margin: 0;
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing: .08em;
       text-transform: uppercase;
     }
 
     .platforms {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      display: flex;
+      gap: 8px;
     }
 
     a {
-      display: block;
-      padding: 12px 14px;
-      border: 1px solid rgb(126 220 255 / 52%);
-      border-radius: 8px;
-      background: linear-gradient(135deg, #107ee6, #174cc1 65%, #163b99);
-      box-shadow: inset 0 1px rgb(255 255 255 / 26%), 0 5px 16px rgb(0 72 191 / 24%);
-      color: white;
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 82px;
+      height: 36px;
+      border: 1px solid rgb(145 167 222 / 24%);
+      border-radius: 9px;
+      background: rgb(19 25 47 / 92%);
+      color: #dce4ff;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: .1em;
-      text-align: center;
+      letter-spacing: .12em;
       text-decoration: none;
       text-transform: uppercase;
-      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
     }
 
     a:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.2);
-      box-shadow: 0 0 20px rgb(25 159 255 / 45%);
+      border-color: rgb(167 193 255 / 58%);
+      background: #27345f;
+      color: #fff;
     }
 
     a:focus-visible {
-      outline: 3px solid #9af5ff;
+      outline: 2px solid #9dbbff;
       outline-offset: 3px;
     }
 
-    @media (max-width: 600px) {
-      main { width: min(100% - 32px, 440px); }
-      .hero { margin-bottom: 38px; }
-      .lightning { height: 180px; }
-      .eyebrow { font-size: 10px; }
-      .subheading { font-size: 9px; letter-spacing: .2em; }
-      .games { grid-template-columns: 1fr; gap: 14px; }
-      section { padding: 22px; }
+    @media (max-width: 700px) {
+      main { width: min(100% - 28px, 520px); }
+      .status { display: none; }
+      .hero { min-height: 390px; }
+      .nebula { width: 520px; height: 350px; }
+      .black-hole { width: 160px; height: 160px; }
+      .hero-copy { margin-top: 284px; }
+      .hero-copy p { font-size: 9px; letter-spacing: .28em; }
+      .games { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      main { width: calc(100% - 20px); }
+      .topbar { height: 38px; }
+      .hero { min-height: 360px; }
+      .nebula { width: 430px; }
+      .black-hole { width: 138px; height: 138px; }
+      .hero-copy { margin-top: 260px; }
+      h1 { font-size: 3.15rem; }
+      .game-info { align-items: flex-start; height: 86px; padding-top: 12px; }
+      .game-art { bottom: 86px; }
+      .platforms { padding-top: 38px; }
+      a { min-width: 70px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -185,30 +358,40 @@
 </head>
 <body>
   <main>
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark"></span>Thunder Games</div>
+      <div class="status">Arcade / 2026</div>
+    </div>
+
     <header class="hero">
-      <svg class="lightning" viewBox="0 0 1200 260" aria-hidden="true">
-        <path d="M5 132 58 128 75 107 92 156 112 117 143 129 174 91 206 148 239 122 267 137 301 88 336 145 368 118 405 131 436 89 474 150 508 119 543 138 574 82 611 151 648 112 679 134 713 93 747 145 779 120 816 134 846 91 883 151 920 114 952 136 984 104 1015 146 1043 120 1078 136 1103 110 1123 140 1144 127 1195 133" fill="none" stroke="#77eaff" stroke-width="3"/>
-        <path d="M10 136 62 132 79 116 96 147 116 124 146 133 176 102 207 143 239 127 268 139 301 98 337 145 369 123 405 134 437 97 474 151 509 124 543 139 575 91 611 152 648 118 680 136 713 101 747 147 779 125 816 137 847 100 883 151 920 118 952 138 984 111 1016 147 1044 125 1078 139 1104 117 1124 142 1145 131 1192 136" fill="none" stroke="#f8ffff" stroke-width="1.5"/>
-        <path d="m88 48-21 28 16 8-29 34m1053-69 21 28-16 8 29 34M172 193l-25 23 19 8-34 25m755-56 25 23-19 8 34 25" fill="none" stroke="#bceaff" stroke-width="2"/>
-      </svg>
-      <p class="eyebrow">Vector arcade</p>
-      <h1>Thunder</h1>
-      <p class="subheading">Choose your game. Enter the storm.</p>
+      <div class="nebula"></div>
+      <div class="black-hole"></div>
+      <div class="hero-copy">
+        <h1>Thunder</h1>
+        <p>Choose your game</p>
+      </div>
     </header>
 
     <div class="games">
-      <section>
-        <h2>Zombie ULTRA</h2>
-        <div class="platforms">
-          <a href="zombie-ultra-desktop.html">Desktop</a>
-          <a href="zombie-ultra-mobile.html">Mobile</a>
+      <section class="game-card">
+        <div class="game-art zombie-art"></div>
+        <div class="game-info">
+          <h2>Zombie Ultra</h2>
+          <div class="platforms">
+            <a href="zombie-ultra-desktop.html">Desktop</a>
+            <a href="zombie-ultra-mobile.html">Mobile</a>
+          </div>
         </div>
       </section>
-      <section>
-        <h2>Monster Trails</h2>
-        <div class="platforms">
-          <a href="monster-trails-desktop.html">Desktop</a>
-          <a href="monster-trails-mobile.html">Mobile</a>
+
+      <section class="game-card">
+        <div class="game-art monster-art"></div>
+        <div class="game-info">
+          <h2>Monster Trails</h2>
+          <div class="platforms">
+            <a href="monster-trails-desktop.html">Desktop</a>
+            <a href="monster-trails-mobile.html">Mobile</a>
+          </div>
         </div>
       </section>
     </div>
