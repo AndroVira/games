@@ -3,67 +3,213 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Games</title>
+  <meta name="theme-color" content="#08090d">
+  <link rel="icon" href="data:,">
+  <title>Thunder Games</title>
   <style>
     :root {
       color-scheme: dark;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: #08090d;
+      color: #f5f8ff;
     }
+
     * { box-sizing: border-box; }
+
     body {
+      min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      background: #090b12;
-      color: #f5f7ff;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 25%, rgb(70 74 105 / 34%), transparent 48%),
+        radial-gradient(ellipse at 50% 85%, rgb(0 95 190 / 12%), transparent 42%),
+        #08090d;
     }
+
     main {
-      width: min(760px, calc(100% - 32px));
+      width: min(100% - 40px, 960px);
+      margin: 0 auto;
+      padding: clamp(52px, 10vh, 104px) 0 64px;
       text-align: center;
     }
-    h1 { margin: 0 0 24px; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      margin-bottom: 48px;
+    }
+
+    .lightning {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: min(1120px, 125vw);
+      height: 245px;
+      transform: translate(-50%, -49%);
+      overflow: visible;
+      filter: drop-shadow(0 0 8px #52cfff) drop-shadow(0 0 24px #1769ff);
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    .eyebrow,
+    .subheading {
+      margin: 0;
+      color: #f4f6ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow { margin-bottom: 20px; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 14vw, 11rem);
+      font-style: italic;
+      font-weight: 1000;
+      letter-spacing: -.075em;
+      line-height: .95;
+      text-transform: uppercase;
+      transform: scaleX(1.12);
+      background: linear-gradient(180deg, #f8ffff 1%, #4af6ff 20%, #0879ff 43%, #d7ffff 53%, #123d93 67%, #f7ffff 82%, #27aaff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1.5px #d8ffff;
+      filter: drop-shadow(0 3px 0 #111b35) drop-shadow(0 7px 0 #82942a) drop-shadow(0 12px 12px rgb(0 0 0 / 85%)) drop-shadow(0 0 25px rgb(0 147 255 / 65%));
+    }
+
+    .subheading {
+      margin-top: 21px;
+      color: #d7dced;
+      font-size: 11px;
+      letter-spacing: .3em;
+    }
+
     .games {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
+      text-align: left;
     }
+
     section {
-      padding: 20px;
-      border: 1px solid #30384a;
-      border-radius: 16px;
-      background: #121722;
+      position: relative;
+      padding: 26px;
+      overflow: hidden;
+      border: 1px solid rgb(128 197 255 / 38%);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgb(29 39 61 / 92%), rgb(12 15 24 / 96%) 70%);
+      box-shadow: inset 0 1px rgb(255 255 255 / 8%), 0 12px 38px rgb(0 0 0 / 32%);
     }
-    h2 { margin: 0 0 14px; font-size: 20px; }
+
+    section::before {
+      position: absolute;
+      top: 0;
+      left: 26px;
+      width: 72px;
+      height: 2px;
+      background: #61eaff;
+      box-shadow: 0 0 14px #168cff;
+      content: "";
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: #f5f8ff;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
     a {
       display: block;
-      margin-top: 8px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #3d63dd;
+      padding: 12px 14px;
+      border: 1px solid rgb(126 220 255 / 52%);
+      border-radius: 8px;
+      background: linear-gradient(135deg, #107ee6, #174cc1 65%, #163b99);
+      box-shadow: inset 0 1px rgb(255 255 255 / 26%), 0 5px 16px rgb(0 72 191 / 24%);
       color: white;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-align: center;
       text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
     }
-    a:hover { background: #587af0; }
-    @media (max-width: 560px) {
-      .games { grid-template-columns: 1fr; }
+
+    a:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.2);
+      box-shadow: 0 0 20px rgb(25 159 255 / 45%);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #9af5ff;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      main { width: min(100% - 32px, 440px); }
+      .hero { margin-bottom: 38px; }
+      .lightning { height: 180px; }
+      .eyebrow { font-size: 10px; }
+      .subheading { font-size: 9px; letter-spacing: .2em; }
+      .games { grid-template-columns: 1fr; gap: 14px; }
+      section { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>Games</h1>
+    <header class="hero">
+      <svg class="lightning" viewBox="0 0 1200 260" aria-hidden="true">
+        <path d="M5 132 58 128 75 107 92 156 112 117 143 129 174 91 206 148 239 122 267 137 301 88 336 145 368 118 405 131 436 89 474 150 508 119 543 138 574 82 611 151 648 112 679 134 713 93 747 145 779 120 816 134 846 91 883 151 920 114 952 136 984 104 1015 146 1043 120 1078 136 1103 110 1123 140 1144 127 1195 133" fill="none" stroke="#77eaff" stroke-width="3"/>
+        <path d="M10 136 62 132 79 116 96 147 116 124 146 133 176 102 207 143 239 127 268 139 301 98 337 145 369 123 405 134 437 97 474 151 509 124 543 139 575 91 611 152 648 118 680 136 713 101 747 147 779 125 816 137 847 100 883 151 920 118 952 138 984 111 1016 147 1044 125 1078 139 1104 117 1124 142 1145 131 1192 136" fill="none" stroke="#f8ffff" stroke-width="1.5"/>
+        <path d="m88 48-21 28 16 8-29 34m1053-69 21 28-16 8 29 34M172 193l-25 23 19 8-34 25m755-56 25 23-19 8 34 25" fill="none" stroke="#bceaff" stroke-width="2"/>
+      </svg>
+      <p class="eyebrow">Vector arcade</p>
+      <h1>Thunder</h1>
+      <p class="subheading">Choose your game. Enter the storm.</p>
+    </header>
+
     <div class="games">
       <section>
         <h2>Zombie ULTRA</h2>
-        <a href="zombie-ultra-desktop.html">Desktop</a>
-        <a href="zombie-ultra-mobile.html">Mobile</a>
+        <div class="platforms">
+          <a href="zombie-ultra-desktop.html">Desktop</a>
+          <a href="zombie-ultra-mobile.html">Mobile</a>
+        </div>
       </section>
       <section>
         <h2>Monster Trails</h2>
-        <a href="monster-trails-desktop.html">Desktop</a>
-        <a href="monster-trails-mobile.html">Mobile</a>
+        <div class="platforms">
+          <a href="monster-trails-desktop.html">Desktop</a>
+          <a href="monster-trails-mobile.html">Mobile</a>
+        </div>
       </section>
     </div>
   </main>
